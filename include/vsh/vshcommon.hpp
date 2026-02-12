@@ -407,62 +407,118 @@ namespace vsh
         }
     }
 
-    static void ShowNotificationWithIcon(const std::wstring& text, NotifyIcon notifyType, NotifySound soundType = NotifySound::Trophy)
+    static void ShowNotificationWithIcon(const wchar_t* text, NotifyIcon notifyType, NotifySound soundType = NotifySound::Trophy)
     {
         paf::View* explorePlugin = paf::View::Find("explore_plugin");
         paf::View* systemPlugin = paf::View::Find("system_plugin");
 
         if (!systemPlugin)
+        {
             return;
+        }
 
-        const char* systemPlugin_SoundNames[] =
-        {
-           "snd_cancel", "snd_category_decide", "snd_cursor", "snd_decide",
-           "snd_error", "snd_option", "snd_system_ng", "snd_system_ok", "snd_trophy"
-        };
+        static const char* systemPlugin_SoundNames[] =
+            {
+                "snd_cancel", "snd_category_decide", "snd_cursor", "snd_decide", "snd_error", "snd_option", "snd_system_ng", "snd_system_ok", "snd_trophy"};
 
-        const char* notification_TextureNames[] =
-        {
-            // "system_plugin"
-            "tex_notification_info", "tex_notification_caution", "tex_notification_friend",
-            "tex_default_scroll_slider", "tex_notification_psbutton_insensitive", "tex_common_dialog",
-            "tex_common_dialog_shadow", "tex_3x3_focus", "tex_pointer_click", "tex_pointer_grab",
-            "tex_pointer_hand", "tex_pointer_pen", "tex_pointer_finger", "tex_pointer_arrow",
-            "tex_arrow_right", "tex_default_progress_slider", "tex_notification_trophy_bronze",
-            "tex_notification_trophy_silver", "tex_notification_trophy_gold",
-            "tex_notification_trophy_platinum", "tex_notification_keypad", "tex_notification_mediasever",
-            "tex_notification_music", "tex_notification_settings", "tex_triangle",
+        static const char* notification_TextureNames[] =
+            {
+                // "system_plugin"
+                "tex_notification_info",
+                "tex_notification_caution",
+                "tex_notification_friend",
+                "tex_default_scroll_slider",
+                "tex_notification_psbutton_insensitive",
+                "tex_common_dialog",
+                "tex_common_dialog_shadow",
+                "tex_3x3_focus",
+                "tex_pointer_click",
+                "tex_pointer_grab",
+                "tex_pointer_hand",
+                "tex_pointer_pen",
+                "tex_pointer_finger",
+                "tex_pointer_arrow",
+                "tex_arrow_right",
+                "tex_default_progress_slider",
+                "tex_notification_trophy_bronze",
+                "tex_notification_trophy_silver",
+                "tex_notification_trophy_gold",
+                "tex_notification_trophy_platinum",
+                "tex_notification_keypad",
+                "tex_notification_mediasever",
+                "tex_notification_music",
+                "tex_notification_settings",
+                "tex_triangle",
 
-            // "explore_plugin" & "explore_plugin_full"
-            "item_tex_ps3format", "item_tex_ps4format", "item_tex_vitaformat", "tex_Avatar_Default",
-            "tex_lock_icon", "trophy_tex_addon", "game_tex_load", "item_tex_disc_bd", "item_tex_disc_dvd",
-            "item_tex_disc_icon", "item_tex_walkman", "ps3sd_tex_default", "bgdl_tex_error", "bgdl_tex_pause",
-            "item_tex_cam_facebook", "item_tex_cam_icon", "item_tex_online_storage", "item_tex_Profile_LevelIcon",
-            "item_tex_ps_store", "item_tex_ps3logo", "tex_check_ws", "tex_go_bubu", "tex_indi_AFK", "tex_indi_NewRoom",
-            "tex_indi_Sign_in", "tex_indi_Sign_out", "tex_new_ws", "tex_psplus_icon", "tex_ps_plus_invitation",
-            "tex_psn", "tex_psn_big", "tex_urgent_ws"
-        };
+                // "explore_plugin" & "explore_plugin_full"
+                "item_tex_ps3format",
+                "item_tex_ps4format",
+                "item_tex_vitaformat",
+                "tex_Avatar_Default",
+                "tex_lock_icon",
+                "trophy_tex_addon",
+                "game_tex_load",
+                "item_tex_disc_bd",
+                "item_tex_disc_dvd",
+                "item_tex_disc_icon",
+                "item_tex_walkman",
+                "ps3sd_tex_default",
+                "bgdl_tex_error",
+                "bgdl_tex_pause",
+                "item_tex_cam_facebook",
+                "item_tex_cam_icon",
+                "item_tex_online_storage",
+                "item_tex_Profile_LevelIcon",
+                "item_tex_ps_store",
+                "item_tex_ps3logo",
+                "tex_check_ws",
+                "tex_go_bubu",
+                "tex_indi_AFK",
+                "tex_indi_NewRoom",
+                "tex_indi_Sign_in",
+                "tex_indi_Sign_out",
+                "tex_new_ws",
+                "tex_psplus_icon",
+                "tex_ps_plus_invitation",
+                "tex_psn",
+                "tex_psn_big",
+                "tex_urgent_ws"};
 
         paf::SurfacePtr pTexture = paf::SurfacePtr();
         if (explorePlugin != nullptr && GetCooperationMode() == CooperationMode::XMB)
         {
             if (notifyType < NotifyIcon::PS3)
-                pTexture = systemPlugin->GetTexture(notification_TextureNames[(int)notifyType]); // explore_plugin icons
+            {
+                pTexture = systemPlugin->GetTexture(notification_TextureNames[(int)notifyType]);  // explore_plugin icons
+            }
             else
-                pTexture = explorePlugin->GetTexture(notification_TextureNames[(int)notifyType]); // system_plugin icons
+            {
+                pTexture = explorePlugin->GetTexture(notification_TextureNames[(int)notifyType]);  // system_plugin icons
+            }
         }
         else
         {
             if (notifyType < NotifyIcon::PS3)
-                pTexture = systemPlugin->GetTexture(notification_TextureNames[(int)notifyType]); // explore_plugin icons
+            {
+                pTexture = systemPlugin->GetTexture(notification_TextureNames[(int)notifyType]);  // explore_plugin icons
+            }
             else
-                pTexture = systemPlugin->GetTexture(notification_TextureNames[(int)NotifyIcon::Pen]); // default
+            {
+                pTexture = systemPlugin->GetTexture(notification_TextureNames[(int)NotifyIcon::Pen]);  // default
+            }
         }
 
-        ShowNotificationBySurfaceTexture(pTexture, text.c_str());
+        ShowNotificationBySurfaceTexture(pTexture, text);
 
         if (soundType != NotifySound::None)
+        {
             systemPlugin->PlaySound(systemPlugin_SoundNames[(int)soundType]);
+        }
+    }
+
+    static void ShowNotificationWithIcon(const std::wstring& text, NotifyIcon notifyType, NotifySound soundType = NotifySound::Trophy)
+    {
+        ShowNotificationWithIcon(text.c_str(), notifyType, soundType);
     }
 
 }
